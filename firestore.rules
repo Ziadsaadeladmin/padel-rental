@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'owner';
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isOwner());
+      // Nobody can make themselves an owner from the app.
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'player';
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role;
+    }
+
+    match /categories/{id} {
+      allow read: if signedIn();
+      allow write: if isOwner();
+    }
+
+    match /equipment/{id} {
+      allow read: if signedIn();
+      allow write: if isOwner();
+      // A player may lower stock only by the exact amount in a rental
+      // of their own that is created in the same transaction.
+      allow update: if signedIn() && takesStockForNewRental(id);
+    }
+
+    function takesStockForNewRental(id) {
+      let rental = /databases/$(database)/documents/rentals/$(request.resource.data.lastRentalId);
+      let before = resource.data.availableQuantity;
+      let after = request.resource.data.availableQuantity;
+      return request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['availableQuantity', 'lastRentalId'])
+        && after >= 0
+        && after < before
+        && !exists(rental)
+        && getAfter(rental).data.userId == request.auth.uid
+        && getAfter(rental).data.quantities[id] == before - after;
+    }
+
+    match /rentals/{id} {
+      allow read: if signedIn() && (resource.data.userId == request.auth.uid || isOwner());
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.rentedAt == request.time
+        && request.resource.data.returnedAt == null
+        && request.resource.data.days is int
+        && request.resource.data.days >= 1
+        && request.resource.data.days <= 30
+        && request.resource.data.total >= 0;
+      allow update: if isOwner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['returnedAt']);
+    }
+  }
+}

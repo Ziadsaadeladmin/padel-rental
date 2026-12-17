@@ -1,0 +1,117 @@
+import 'models.dart';
+
+const starterCategories = [
+  'Padel Rackets',
+  'Balls',
+  'Shoes',
+  'Bags',
+  'Accessories',
+];
+
+/// Example products for an empty shop. Here `categoryId` holds the category's
+/// name, which `StoreService.addSampleGear` swaps for its real id.
+/// Photos are from Unsplash, free to use without credit:
+/// https://unsplash.com/license
+/// Barcodes start with 20, the range reserved for a shop's own labels.
+const sampleGear = [
+  Equipment(
+    id: '',
+    name: 'Control Racket',
+    description: 'Round head for easy control. Good for beginners.',
+    categoryId: 'Padel Rackets',
+    barcode: '2000000000015',
+    pricePerDay: 150,
+    availableQuantity: 8,
+    imageUrl: 'https://images.unsplash.com/photo-1612534847738-b3af9bc31f0c?w=640&h=640&fit=crop&crop=focalpoint&fp-x=0.56&fp-y=0.5&fp-z=1&q=70&fm=jpg',
+  ),
+  Equipment(
+    id: '',
+    name: 'All-Round Racket',
+    description: 'Teardrop head that balances control and power.',
+    categoryId: 'Padel Rackets',
+    barcode: '2000000000022',
+    pricePerDay: 180,
+    availableQuantity: 6,
+    imageUrl: 'https://images.unsplash.com/photo-1657704358775-ed705c7388d2?w=640&h=640&fit=crop&crop=focalpoint&fp-x=0.8&fp-y=0.62&fp-z=1.5&q=70&fm=jpg',
+  ),
+  Equipment(
+    id: '',
+    name: 'Power Racket',
+    description: 'Diamond head for harder smashes.',
+    categoryId: 'Padel Rackets',
+    barcode: '2000000000039',
+    pricePerDay: 220,
+    availableQuantity: 4,
+    imageUrl: 'https://images.unsplash.com/photo-1787768647981-dab3d52f8f04?w=640&h=640&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&fp-z=1&q=70&fm=jpg',
+  ),
+  Equipment(
+    id: '',
+    name: 'Junior Racket',
+    description: 'Lighter and shorter, for younger players.',
+    categoryId: 'Padel Rackets',
+    barcode: '2000000000046',
+    pricePerDay: 100,
+    availableQuantity: 5,
+    imageUrl: 'https://images.unsplash.com/photo-1646649853517-e2f75cde1908?w=640&h=640&fit=crop&crop=focalpoint&fp-x=0.6&fp-y=0.4&fp-z=1.9&q=70&fm=jpg',
+  ),
+  Equipment(
+    id: '',
+    name: 'Match Balls, Can of 3',
+    description: 'Pressurised balls for matches.',
+    categoryId: 'Balls',
+    barcode: '2000000000053',
+    pricePerDay: 40,
+    availableQuantity: 30,
+    imageUrl: 'https://images.unsplash.com/photo-1602352853916-fb063e27d851?w=640&h=640&fit=crop&crop=focalpoint&fp-x=0.24&fp-y=0.33&fp-z=2.7&q=70&fm=jpg',
+  ),
+  Equipment(
+    id: '',
+    name: 'Training Balls, Bag of 12',
+    description: 'Durable balls for drills.',
+    categoryId: 'Balls',
+    barcode: '2000000000060',
+    pricePerDay: 90,
+    availableQuantity: 10,
+    imageUrl: 'https://images.unsplash.com/photo-1694234326056-5e4f43c5a6d2?w=640&h=640&fit=crop&crop=focalpoint&fp-x=0.65&fp-y=0.45&fp-z=1.2&q=70&fm=jpg',
+  ),
+  Equipment(
+    id: '',
+    name: 'Court Shoes, Size 42',
+    description: 'Herringbone sole for artificial turf.',
+    categoryId: 'Shoes',
+    barcode: '2000000000077',
+    pricePerDay: 90,
+    availableQuantity: 5,
+    imageUrl: 'https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=640&h=640&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.6&fp-z=1.1&q=70&fm=jpg',
+  ),
+  Equipment(
+    id: '',
+    name: 'Court Shoes, Size 38',
+    description: 'Herringbone sole for artificial turf.',
+    categoryId: 'Shoes',
+    barcode: '2000000000084',
+    pricePerDay: 90,
+    availableQuantity: 5,
+    imageUrl: 'https://images.unsplash.com/photo-1738165758746-5bfad0dd55ec?w=640&h=640&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.6&fp-z=1.3&q=70&fm=jpg',
+  ),
+  Equipment(
+    id: '',
+    name: 'Racket Bag',
+    description: 'Holds two rackets and shoes.',
+    categoryId: 'Bags',
+    barcode: '2000000000091',
+    pricePerDay: 60,
+    availableQuantity: 6,
+    imageUrl: 'https://images.unsplash.com/photo-1672223303533-05fddcbf6e6c?w=640&h=640&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&fp-z=1&q=70&fm=jpg',
+  ),
+  Equipment(
+    id: '',
+    name: 'Wristband Pair',
+    description: 'Absorbent cotton.',
+    categoryId: 'Accessories',
+    barcode: '2000000000107',
+    pricePerDay: 15,
+    availableQuantity: 12,
+    imageUrl: 'https://images.unsplash.com/photo-1526888935184-a82d2a4b7e67?w=640&h=640&fit=crop&crop=focalpoint&fp-x=0.6&fp-y=0.4&fp-z=2&q=70&fm=jpg',
+  ),
+];
