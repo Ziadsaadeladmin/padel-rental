@@ -49,3 +49,6 @@ app.*.map.json
 
 # Installable test builds
 /build-output/
+
+# Local assistant tool state
+/.omc/
